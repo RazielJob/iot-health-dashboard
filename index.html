@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IoT Salud - Dashboard</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Optional custom styles -->
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container">
+        <a class="navbar-brand" href="#">IoT Salud - Wearables</a>
+        <div class="ms-auto text-white">
+          Programador: Raziel Job<br />
+          Email: contacto@gmail.com
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main container -->
+    <main class="container my-4">
+      <div class="row g-4">
+        <!-- Devices controls -->
+        <div class="col-12">
+          <h4>Relojes (control por interruptores)</h4>
+        </div>
+
+        <!-- Reloj 1 -->
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <h5 class="card-title">Reloj 1</h5>
+                  <small class="text-muted"
+                    >Usuario / Dispositivo ID: <strong>1</strong></small
+                  >
+                </div>
+                <div>
+                  <div class="form-check form-switch">
+                    <input
+                      class="form-check-input device-switch"
+                      data-device-id="1"
+                      type="checkbox"
+                      id="switch-1"
+                    />
+                    <label class="form-check-label" for="switch-1"
+                      >ON / OFF</label
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <hr />
+              <p>
+                Último status:
+                <span id="status-1" class="badge bg-secondary">—</span>
+              </p>
+              <p>Ritmo cardíaco: <strong id="ritmo-1">—</strong> bpm</p>
+              <p>Oxígeno: <strong id="oxigeno-1">—</strong> %</p>
+              <p>Pasos: <strong id="pasos-1">—</strong></p>
+              <p>Calorías: <strong id="calorias-1">—</strong></p>
+              <p>Última fecha: <small id="fecha-1">—</small></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reloj 2 -->
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <h5 class="card-title">Reloj 2</h5>
+                  <small class="text-muted"
+                    >Usuario / Dispositivo ID: <strong>2</strong></small
+                  >
+                </div>
+                <div>
+                  <div class="form-check form-switch">
+                    <input
+                      class="form-check-input device-switch"
+                      data-device-id="2"
+                      type="checkbox"
+                      id="switch-2"
+                    />
+                    <label class="form-check-label" for="switch-2"
+                      >ON / OFF</label
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <hr />
+              <p>
+                Último status:
+                <span id="status-2" class="badge bg-secondary">—</span>
+              </p>
+              <p>Ritmo cardíaco: <strong id="ritmo-2">—</strong> bpm</p>
+              <p>Oxígeno: <strong id="oxigeno-2">—</strong> %</p>
+              <p>Pasos: <strong id="pasos-2">—</strong></p>
+              <p>Calorías: <strong id="calorias-2">—</strong></p>
+              <p>Última fecha: <small id="fecha-2">—</small></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reloj 3 -->
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <h5 class="card-title">Reloj 3</h5>
+                  <small class="text-muted"
+                    >Usuario / Dispositivo ID: <strong>3</strong></small
+                  >
+                </div>
+                <div>
+                  <div class="form-check form-switch">
+                    <input
+                      class="form-check-input device-switch"
+                      data-device-id="3"
+                      type="checkbox"
+                      id="switch-3"
+                    />
+                    <label class="form-check-label" for="switch-3"
+                      >ON / OFF</label
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <hr />
+              <p>
+                Último status:
+                <span id="status-3" class="badge bg-secondary">—</span>
+              </p>
+              <p>Ritmo cardíaco: <strong id="ritmo-3">—</strong> bpm</p>
+              <p>Oxígeno: <strong id="oxigeno-3">—</strong> %</p>
+              <p>Pasos: <strong id="pasos-3">—</strong></p>
+              <p>Calorías: <strong id="calorias-3">—</strong></p>
+              <p>Última fecha: <small id="fecha-3">—</small></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botón para ir a la app de monitoreo -->
+        <div class="col-12 mb-3">
+          <a href="monitoreo.html" class="btn btn-primary w-100">
+            Ir a Monitoreo en tiempo real
+          </a>
+        </div>
+
+        <!-- Manual add record form -->
+        <div class="col-12">
+          <div class="card">
+            <div class="card-body">
+              <h5>Añadir registro manual</h5>
+              <form id="manual-form" class="row g-3">
+                <div class="col-md-2">
+                  <label for="deviceSelect" class="form-label">Reloj</label>
+                  <select id="deviceSelect" class="form-select" required>
+                    <option value="1">Reloj 1 (ID 1)</option>
+                    <option value="2">Reloj 2 (ID 2)</option>
+                    <option value="3">Reloj 3 (ID 3)</option>
+                  </select>
+                </div>
+
+                <div class="col-md-2">
+                  <label for="statusInput" class="form-label">Status</label>
+                  <select id="statusInput" class="form-select" required>
+                    <option value="on">on</option>
+                    <option value="off">off</option>
+                  </select>
+                </div>
+
+                <div class="col-md-2">
+                  <label for="ritmoInput" class="form-label">Ritmo (bpm)</label>
+                  <input
+                    type="number"
+                    id="ritmoInput"
+                    class="form-control"
+                    placeholder="e.g. 78"
+                  />
+                </div>
+
+                <div class="col-md-2">
+                  <label for="oxigenoInput" class="form-label"
+                    >Oxígeno (%)</label
+                  >
+                  <input
+                    type="number"
+                    id="oxigenoInput"
+                    class="form-control"
+                    placeholder="e.g. 96"
+                  />
+                </div>
+
+                <div class="col-md-2">
+                  <label for="pasosInput" class="form-label">Pasos</label>
+                  <input
+                    type="number"
+                    id="pasosInput"
+                    class="form-control"
+                    placeholder="e.g. 1200"
+                  />
+                </div>
+
+                <div class="col-md-2">
+                  <label for="caloriasInput" class="form-label">Calorías</label>
+                  <input
+                    type="number"
+                    id="caloriasInput"
+                    class="form-control"
+                    placeholder="e.g. 80"
+                  />
+                </div>
+
+                <div class="col-md-2 d-flex align-items-end">
+                  <button type="submit" class="btn btn-success w-100">
+                    Agregar registro
+                  </button>
+                </div>
+              </form>
+              <div id="manual-feedback" class="mt-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table showing last records -->
+        <div class="col-12">
+          <div class="card">
+            <div class="card-body">
+              <h5>Últimos registros</h5>
+              <div class="table-responsive">
+                <table class="table table-sm table-striped" id="records-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>usuarioID</th>
+                      <th>status</th>
+                      <th>ritmoCardiaco</th>
+                      <th>oxigeno</th>
+                      <th>pasos</th>
+                      <th>calorias</th>
+                      <th>fecha (Zona CDMX)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="records-body">
+                    <!-- rows injected by JS -->
+                  </tbody>
+                </table>
+              </div>
+              <small class="text-muted">
+                La tabla muestra los últimos 10 registros (ordenados por fecha
+                desc).
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-3 mt-auto">
+      <div class="container d-flex justify-content-between">
+        <div>IoT Salud - Demo</div>
+        <div>Programador: Raziel Job · contacto@ejemplo.com</div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS + Popper (optional) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Main JS -->
+    <script defer src="js/main.js"></script>
+  </body>
+</html>
